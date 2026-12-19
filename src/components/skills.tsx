@@ -3,45 +3,46 @@ import {
     CodeBracketIcon,
     CpuChipIcon,
     PaintBrushIcon,
+    ShieldCheckIcon,
     WrenchScrewdriverIcon
 } from "@heroicons/react/24/outline";
 
 const skills = [
-    {
-        name: "Core Languages",
-        icon: <CodeBracketIcon className="w-10 h-10" />,
-        list: ["Python", "Golang"],
-    },
-    {
-        name: "Backend Frameworks",
-        icon: <CpuChipIcon className="w-10 h-10" />,
-        list: ["Django, Django Rest Framework", "FastAPI", "Gin", "WebSockets", "pytest"],
-    },
-    {
-        name: "Applied AI & Utilities",
-        icon: <CpuChipIcon className="w-10 h-10" />,
-        list: ["LangChain", "LangGraph", "Pydantic", "Celery", "Asyncio"],
-    },
-    {
-        name: "Data & Streaming",
-        icon: <CircleStackIcon className="w-10 h-10" />,
-        list: ["PostgreSQL", "Couchbase", "Redis", "Kafka", "MongoDB"],
-    },
-    {
-        name: "Cloud & DevOps",
-        icon: <WrenchScrewdriverIcon className="w-10 h-10" />,
-        list: ["AWS", "Docker", "Kubernetes", "Git", "GitHub Actions", "Grafana"],
-    },
-    {
-        name: "Architecture & Design",
-        icon: <PaintBrushIcon className="w-10 h-10" />,
-        list: ["Clean Architecture", "SOLID Principles", "Microservices", "Dependency Injection", "TDD", "Third-party API Integration"],
-    }
+	{
+		name: "Languages",
+		icon: <CodeBracketIcon className="w-10 h-10" />,
+		list: ["Python", "Golang"],
+	},
+	{
+		name: "Frameworks & Libraries",
+		icon: <CpuChipIcon className="w-10 h-10" />,
+		list: ["Django", "FastAPI", "Pydantic", "SQLAlchemy", "Celery", "Langchain", "Pipecat", "Go-chi"],
+	},
+	{
+		name: "Databases & Caching",
+		icon: <CircleStackIcon className="w-10 h-10" />,
+		list: ["PostgreSQL", "Couchbase", "Redis"],
+	},
+	{
+		name: "Backend Engineering",
+		icon: <PaintBrushIcon className="w-10 h-10" />,
+		list: ["REST APIs", "Distributed Systems", "Event-Driven Architecture", "Asynchronous Processing", "WebSockets", "Clean Architecture", "Dependency Injection"],
+	},
+	{
+		name: "Performance & Security",
+		icon: <ShieldCheckIcon className="w-10 h-10" />,
+		list: ["Query Optimization", "Indexing Strategies", "Query Profiling", "Encryption at Rest", "Key Management", "Multi-Tenant Data Isolation"],
+	},
+	{
+		name: "Tools & Platforms",
+		icon: <WrenchScrewdriverIcon className="w-10 h-10" />,
+		list: ["Git", "GitHub Actions", "Docker", "Grafana", "AWS (S3, EC2, CloudWatch)", "Claude Code"],
+	},
 ];
 
 const SkillsSection = () => {
 	return (
-		<section id="skills" className="p-20">
+		<section id="skills" className="p-8 md:p-20">
 			<h1 className="text-center text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-500 to-sky-500 animate-gradient-x">
 				Technical Skills
 			</h1>

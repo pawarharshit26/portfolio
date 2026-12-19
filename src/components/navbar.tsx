@@ -1,9 +1,9 @@
 import {
+	AcademicCapIcon,
 	BriefcaseIcon,
 	CodeBracketIcon,
 	UserIcon
 } from "@heroicons/react/24/outline";
-import profileImg from "../assets/profile.jpg";
 import NavItem from "./nav_item";
 
 import { EnvelopeIcon } from "@heroicons/react/24/solid";
@@ -22,16 +22,11 @@ export default function Navbar() {
 				<div className="flex items-center justify-between px-6 py-4">
 					{/* LEFT — Logo */}
 					<div className="flex items-center gap-3 cursor-pointer">
-						<img
-							src={profileImg}
-							alt="profile"
-							className="w-10 h-10 rounded-full object-cover"
-						/>
-						<span className="text-2xl tracking-wide ml-2">Harshit</span>
+						<span className="text-2xl tracking-wide ">Harshit</span>
 					</div>
 
 					{/* CENTER — Nav Menu */}
-					<ul className="flex text-white/80 items-center absolute left-1/2 transform -translate-x-1/2">
+					<ul className="hidden md:flex text-white/80 items-center absolute left-1/2 transform -translate-x-1/2">
 						<li>
 							<NavItem href="#about" Icon={UserIcon}>
 								About
@@ -45,6 +40,11 @@ export default function Navbar() {
 						<li>
 							<NavItem href="#experience" Icon={BriefcaseIcon}>
 								Experience
+							</NavItem>
+						</li>
+						<li>
+							<NavItem href="#education" Icon={AcademicCapIcon}>
+								Education
 							</NavItem>
 						</li>
 						{/* <li>
@@ -62,7 +62,7 @@ export default function Navbar() {
 					{/* RIGHT — Contact Button */}
 					<div className="flex items-center gap-4">
 						<a
-							href="mailto:contact@harshit.com"
+							href="mailto:pawarharshit358@gmail.com"
 							className="group w-12 h-12 flex items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-sky-500/10 transition-all duration-300 cursor-pointer"
 						>
 							<EnvelopeIcon className="w-5 h-5 text-white/70 group-hover:text-sky-400 group-hover:rotate-12 transition-all duration-300 origin-top-right" />

@@ -25,7 +25,7 @@ const AboutSection = () => {
 						<div className="absolute -inset-1 bg-gradient-to-r from-sky-500/20 to-blue-600/20 rounded-2xl blur opacity-40 group-hover:opacity-75 transition duration-200"></div>
 						<div className="relative px-10 py-6 bg-black/40 backdrop-blur-xl rounded-2xl border border-sky-500/30 flex items-center justify-center gap-3 shadow-lg shadow-sky-500/10">
 							<span className="text-2xl md:text-4xl font-semibold text-sky-500 tracking-wide">
-								Backend Developer + AI Engineer
+								Senior Backend Engineer
 							</span>
 						</div>
 					</div>
@@ -33,7 +33,7 @@ const AboutSection = () => {
 
 				{/* Description */}
 				<p className="mt-8 text-lg md:text-xl text-white/30 max-w-lg mx-auto font-light tracking-wide leading-relaxed">
-					Engineering scalable, reliable backend systems and end-to-end solutions driven by Applied AI
+					Distributed event-driven systems, high-throughput async pipelines and real-time AI/voice streaming infrastructure
 				</p>
 
 				{/* Social Icons */}

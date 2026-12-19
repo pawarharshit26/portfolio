@@ -4,45 +4,51 @@ import { BriefcaseIcon } from "@heroicons/react/24/outline";
 
 const experiences = [
 	{
-		period: "Nov 2025 - Present",
-		company: "Thotnr",
-		location: "Greater Noida",
+		period: "Mar 2026 - Present",
+		company: "RDash",
+		location: "Gurugram, India",
 		position: "Senior Backend Developer",
 		details: [
-			"Built a real-time call campaign dashboard service processing ~250K call status events/day across ~50K calls, persisting state changes in the database and streaming live updates to the UI using Server-Sent Events (SSE), enabling instant failure detection, real-time call tracking, and accurate campaign progress calculation.",
-			"Integrate google text to speech api for audio generation in voice bot",
-			"Developed the client onboarding flow",
-			"Apply the best practices for code quality and maintainability",
+			"Database Performance Optimization: Optimized production PostgreSQL queries and indexes, cutting p95 latency on key endpoints from 13ms to 2.2ms.",
+			"Authorization Architecture (ReBAC): Designed a scalable, reusable ReBAC framework for fine-grained permission management across organization, section, and file levels.",
+			"Element Orchestrator: Leading architecture and implementation of a reusable orchestration engine designed to provide a common backend foundation for core product modules.",
+			"Security & Compliance: Implemented field-level encryption at rest for sensitive PostgreSQL data, supporting SOC 2 Type II compliance controls and secure key management.",
+			"Technical Leadership: Leading a team of 3 engineers, driving implementation decisions, code quality, and architectural direction.",
 		],
-		technologies: "Python, Django, FastAPI, Pipecat, Websockets, Celery, MySQL, AWS",
+		technologies: ["Python", "Django", "PostgreSQL", "ReBAC", "Encryption at Rest", "SOC 2"],
 	},
-	// {
-	// 	period: "Apr 2025 - Aug 2025",
-	// 	company: "Prashant Adwait Foundation",
-	// 	location: "Greater Noida",
-	// 	position: "Senior Backend Developer",
-	// 	details: [
-	// 		"Developed a Follow-up Management System that streamlined outreach operations by enabling efficient call logging and automated follow-up scheduling, resulting in measurable increase in operational efficiency",
-	// 		"Integrated Razorpay API to fully automate refund workflows after subscription cancellations, eliminating manual refund tasks and saving measurable bandwidth of the finance team",
-	// 		"Engineered a post tagging system using OpenAI APIs that intelligently categorized thousands of posts, improving search precision and content recommendations",
-	// 	],
-	// 	technologies: "Go, Gin, Couchbase, Clean Architecture, Dependency Injection, SOLID principles,",
-	// },
 	{
-		period: "Sep 2022 - Apr 2025",
-		company: "RDash",
-		location: "Gurugram",
-		position: "Backend Developer I -> II",
+		period: "Nov 2025 - Mar 2026",
+		company: "Thotnr Technologies",
+		location: "Gurugram, India",
+		position: "Senior Backend Developer",
 		details: [
-			"Designed and architected core modules—including a Notification System and Activity Manager—within a modular monolith structure, ensuring long-term maintainability and scalability for the platform",
-			"Developed an event-driven notification system to deliver approx 5k notifications per day using Celery, Redis, and webhooks for critical workflow updates. Enhanced reliability with retry mechanisms and dead-letter queue for failed notifications",
-			"Optimized REST API performance by migrating DRF validation to Pydantic and implementing PostgreSQL triggers, cutting average response times by 60%",
-			"Implemented a Role-Based Access Control (RBAC) system to ensure secure and granular user permissions and enforce data-level access policies across multiple modules",
-			"Practiced Clean Architecture, SOLID principles, Dependency Injection, and TDD to ensure a highly maintainable and testable codebase. Mentored junior developers on best practices and project delivery",
-			"Built end-to-end approval request workflows for expense approvals, streamlining financial processes and improving accountability",
-			"Collaborated with DevOps team to setup CI/CD pipelines and automated deployments",
+			"Engineered a real-time call campaign dashboard processing ~250K daily status events across 50K calls via Server-Sent Events (SSE) for monitoring and failure detection.",
+			"Voicebot Infrastructure: Built FastAPI, WebSocket, and Pipecat streaming pipelines with frame-and-processor runtimes for sub-second turn-taking and interruption handling.",
 		],
-		technologies: "Python, Django, Django Rest Framework, PostgreSQL, Celery, Twilio, Pydantic, Clean Architecture, SOLID principles, Dependency Injection, TDD",
+		technologies: ["Python", "FastAPI", "Pipecat", "WebSockets", "SSE"],
+	},
+	{
+		period: "Apr 2025 - Aug 2025",
+		company: "Prashant Adwait Foundation",
+		location: "Greater Noida, India",
+		position: "Senior Backend Developer",
+		details: [
+			"Integrated Razorpay APIs to automate refunds following subscription cancellations, reducing manual work for the finance team.",
+			"Developed an OpenAI API-powered post-tagging system to categorize content and improve search precision across thousands of posts.",
+		],
+		technologies: ["Go", "Couchbase", "Razorpay", "OpenAI API"],
+	},
+	{
+		period: "Sep 2022 - Mar 2025",
+		company: "RDash",
+		location: "Gurugram, India",
+		position: "Backend Developer",
+		details: [
+			"Notification System: Built an event-driven notification engine delivering 5,000+ daily WhatsApp, email, and push messages using Celery and Redis with automated retries and fault tolerance.",
+			"Approval Requests Module: Architected and implemented an enterprise approval request module to streamline expense authorizations, invoice acceptances, and related core workflow processes.",
+		],
+		technologies: ["Python", "Django", "Celery", "Redis", "PostgreSQL"],
 	},
 ];
 
@@ -54,9 +60,9 @@ const ExperienceSection = () => {
 			</h1>
 
 			<div className="max-w-6xl mx-auto space-y-8">
-				{experiences.map((exp, index) => (
+				{experiences.map((exp) => (
 					<div
-						key={index}
+						key={`${exp.company}-${exp.period}`}
 						className="group relative bg-gradient-to-br from-gray-800/50 via-gray-900/50 to-black/50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/20"
 					>
 						{/* Glassmorphism overlay */}
@@ -89,12 +95,12 @@ const ExperienceSection = () => {
 								{/* Technologies */}
 								<div className="pt-4">
 									<div className="flex flex-wrap gap-2">
-										{exp.technologies.split(",").filter(tech => tech.trim()).map((tech, i) => (
+										{exp.technologies.map((tech) => (
 											<span
-												key={i}
+												key={tech}
 												className="px-3 py-1 text-xs font-medium text-blue-300 bg-blue-500/10 rounded-full border border-blue-500/20 hover:bg-blue-500/20 transition-colors"
 											>
-												{tech.trim()}
+												{tech}
 											</span>
 										))}
 									</div>
